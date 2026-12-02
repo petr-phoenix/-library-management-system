@@ -29,9 +29,5 @@ import { AuthService } from './auth.service';
 
 import { JwtStrategy } from './jwt.strategy';
 
-@Module({
-  // ...imports & controllers
-  providers: [AuthService, JwtStrategy],
-  exports: [AuthService, JwtModule, PassportModule],
 })
 export class AuthModule {}
