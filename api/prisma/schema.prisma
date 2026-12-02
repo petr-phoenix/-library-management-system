@@ -16,6 +16,7 @@ model User {
   id        String   @id @default(uuid())
   email     String   @unique
   name      String
+  password  String
   role      Role     @default(PATRON)
   reviews   Review[]
   createdAt DateTime @default(now())
@@ -41,6 +42,7 @@ model Book {
   isbn            String   @unique
   author          String
   publishedYear   Int
+  totalCopies     Int      @default(1)
   copiesAvailable Int      @default(1)
   genreId         String
   genre           Genre    @relation(fields: [genreId], references: [id], onDelete: Restrict)
