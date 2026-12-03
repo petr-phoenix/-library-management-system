@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Library Management System Data Layer",
   "scripts": {
+    "start:dev": "nest start --watch",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
