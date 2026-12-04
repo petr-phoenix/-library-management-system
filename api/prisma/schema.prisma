@@ -12,6 +12,21 @@ enum Role {
   LIBRARIAN
 }
 
+enum BorrowStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  RETURNED
+  CANCELLED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
 model User {
   id        String   @id @default(uuid())
   email     String   @unique
@@ -69,4 +84,58 @@ model Review {
   @@index([bookId])
   @@index([userId])
   @@map("reviews")
+}
+
+model BorrowRequest {
+  id          String       @id @default(uuid())
+  status      BorrowStatus @default(PENDING)
+  requestedAt DateTime     @default(now())
+  approvedAt  DateTime?
+  dueDate     DateTime?
+  returnedAt  DateTime?
+  notes       String?
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookId      String
+  book        Book         @relation(fields: [bookId], references: [id], onDelete: Restrict)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([bookId])
+  @@index([status])
+  @@map("borrow_requests")
+}
+
+model Space {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  location    String?
+  capacity    Int       @default(1)
+  description String?
+  isActive    Boolean   @default(true)
+  bookings    Booking[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("spaces")
+}
+
+model Booking {
+  id        String        @id @default(uuid())
+  date      DateTime      @db.Date
+  startTime String
+  endTime   String
+  status    BookingStatus @default(CONFIRMED)
+  notes     String?
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  spaceId   String
+  space     Space         @relation(fields: [spaceId], references: [id], onDelete: Restrict)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([spaceId, date])
+  @@index([userId])
+  @@map("bookings")
 }
